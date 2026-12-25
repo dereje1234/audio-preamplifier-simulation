@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Three-band audio preamplifier</title>
+    <meta name="description" content="3D simulation of a microphone preamplifier with bass, mid and treble control for a school public address system.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312302c'/%3E%3Crect x='7' y='13' width='4' height='12' fill='%23ff6b3d'/%3E%3Crect x='14' y='7' width='4' height='18' fill='%23f2c230'/%3E%3Crect x='21' y='16' width='4' height='9' fill='%233fa0ff'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="three.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="labels">
+    <main>
+      <!-- 3D view -->
+      <section id="view" aria-label="3D model of the preamplifier">
+        <div class="title">
+          <h1>Three-band audio preamplifier</h1>
+          <p id="status" aria-live="polite">School public address system</p>
+        </div>
+      </section>
+
+      <!-- Menu: frequency graph -->
+      <section id="graphPanel" hidden>
+        <div class="panel-head">
+          <h2>Gain at each frequency</h2>
+          <span id="graphRead"></span>
+          <button type="button" id="graphClose">Close</button>
+        </div>
+        <svg id="graph" role="img" aria-label="Gain of the preamplifier from 20 Hz to 20 kHz"></svg>
+      </section>
+
+      <!-- Control bar -->
+      <section class="bar">
+        <button type="button" id="play" class="primary">Play sound</button>
+        <select id="source" aria-label="Sound source">
+          <option value="music">Music</option>
+          <option value="100">Low tone, 100 Hz</option>
+          <option value="700">Mid tone, 700 Hz</option>
+          <option value="3500">High tone, 3.5 kHz</option>
+          <option value="mic">Microphone</option>
+        </select>
+        <div id="knobs"></div>
+        <div class="menu">
+          <button type="button" id="menuButton" aria-expanded="false">Menu</button>
+          <div id="menuList" hidden>
+            <button type="button" id="graphButton" aria-pressed="false">Frequency graph</button>
+            <button type="button" id="labelsButton" aria-pressed="true">Labels</button>
+            <button type="button" id="aboutButton">How it works</button>
+            <button type="button" id="resetButton">Reset knobs</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Menu: how it works -->
+    <dialog id="about">
+      <div class="panel-head">
+        <h2>How it works</h2>
+        <button type="button" id="aboutClose">Close</button>
+      </div>
+      <ol>
+        <li><b>Preamp.</b> The microphone signal is very small. The first op-amp makes it 45.5 times larger.</li>
+        <li><b>Filters.</b> Resistors and capacitors split the sound into bass, mid and treble.</li>
+        <li><b>Knobs.</b> Each band has its own gain, from 0.3 to 3.</li>
+        <li><b>Mixer.</b> One op-amp adds the three bands together again.</li>
+        <li><b>Outputs.</b> Three buffers send the same signal to three power amplifiers.</li>
+      </ol>
+      <table>
+        <thead><tr><th>Band</th><th>Range from the parts</th><th>Gain now</th></tr></thead>
+        <tbody id="bandTable"></tbody>
+      </table>
+      <p>The sound you hear passes through the same filters, calculated from the resistor and capacitor values. The op-amps are treated as ideal.</p>
+      <p>The 3D board shows the right parts. It is not a wiring guide.</p>
+    </dialog>
+  </body>
+</html>
