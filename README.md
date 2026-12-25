@@ -3,7 +3,7 @@
 A 3D simulation of a microphone preamplifier for a school public address (PA) system.
 It has separate **bass**, **mid** and **treble** knobs, and you can hear the sound change when you turn them.
 
-**Live simulation:** https://YOUR-USERNAME.github.io/audio-preamplifier-simulation/
+**Live simulation:** https://dereje1234.github.io/audio-preamplifier-simulation/
 
 ## The problem
 
